@@ -1,0 +1,37 @@
+# 构建产物
+build/
+dist/
+*.pkg
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 第三方二进制：体积大、各有各的许可证，不入库（见 bin/README.md）
+bin/*.exe
+bin/*.dll
+bin/*.sys
+bin/*.zip
+
+# 运行 / 测试产生的文件
+*.log
+run_*.txt
+logs/
+downloads/
+PublicShare/
+share_*/
+_share_*/
+transfers/
+*.part
+*.tmp
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

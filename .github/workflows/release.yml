@@ -1,0 +1,76 @@
+name: release
+
+# 推一个 v* 的 tag 就自动：跑测试 → 下载第三方二进制 → 编译 → 改名 → 建/更新 Release 并上传
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: 编译并发布
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller customtkinter
+
+      - name: 先跑一遍测试（测试不过就不发版）
+        run: python tests/test_network.py
+
+      - name: 下载第三方二进制到 bin/
+        shell: pwsh
+        run: ./scripts/fetch_bins.ps1 -Dest bin
+
+      - name: 打包
+        run: python -m PyInstaller CyberNetworkToolkit.spec --noconfirm --clean
+
+      - name: 重命名 / 校验 / 生成 SHA256
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $src = "dist/CyberNetworkToolkit.exe"
+          if (-not (Test-Path $src)) { throw "构建产物不存在: $src" }
+          # Release 资源名用英文 + 版本号，避免 GitHub 吞掉中文
+          $out = "dist/CyberNetworkToolkit-$tag.exe"
+          Move-Item -LiteralPath $src -Destination $out -Force
+          $size = [math]::Round((Get-Item $out).Length / 1MB, 2)
+          $hash = (Get-FileHash $out -Algorithm SHA256).Hash
+          Write-Host "产物: $out  ${size} MB"
+          Write-Host "SHA256: $hash"
+          "$hash  CyberNetworkToolkit-$tag.exe" | Out-File -FilePath "$out.sha256" -Encoding ascii
+          "ASSET=$out" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "ASSET_SHA=$out.sha256" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "SIZE_MB=$size" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: 建 Release（如果没有）
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --title "$tag" --generate-notes
+          }
+
+      - name: 上传产物
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release upload $tag $env:ASSET --clobber
+          gh release upload $tag $env:ASSET_SHA --clobber
+          Write-Host "已上传到 $tag ：$(Split-Path $env:ASSET -Leaf) (${env:SIZE_MB} MB)"

@@ -1,0 +1,57 @@
+MIT License
+
+Copyright (c) 2026 NAXD-naxd
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+## 第三方素材 / Third-party assets
+
+上面这份 MIT 授权**只覆盖本项目自己的代码和文档**，不覆盖：
+
+| 文件 / 组件 | 说明 | 权利归属 |
+|---|---|---|
+| `favicon.ico` | 程序图标，取自网络上的二次元头像（《蔚蓝档案》角色 砂狼白子 / Shiroko） | 版权归 NEXON / Yostar 及原画作者，**未随本项目授权** |
+| `bin/cloudflared.exe` | Cloudflare 隧道客户端 | Apache-2.0，Cloudflare |
+| `bin/easytier-core.exe`、`bin/easytier-cli.exe` | P2P 虚拟局域网引擎 | LGPL-3.0，EasyTier 项目 |
+| `bin/wintun.dll` | 用户态 TUN 驱动 | GPL-2.0（另有 commercial 授权），WireGuard 项目 |
+| `bin/Packet.dll`、`bin/WinDivert64.sys` | 抓包驱动 | LGPL-3.0 / GPL-2.0 双授权，WinDivert 项目 |
+
+这些二进制**不在仓库里**，构建时由 `scripts/fetch_bins.ps1` 从各自官方发布页下载。
+如果你要再分发打包好的 exe，请一并遵守上面这些许可证（保留来源链接即可）。
+
+> The MIT license covers this project's own code and documentation only.
+> Third-party binaries listed above keep their own licenses and are downloaded
+> from their official release pages at build time.
+
+--------------------------------------------------------------------------------
+
+## 使用限制 / Acceptable use
+
+本项目是**内网穿透 / P2P 组网 / 局域网文件传输**工具，仅供个人学习、局域网文件传输、
+朋友间游戏联机测试使用。
+
+- 不要用它搭建违法违规网站、不要用它未经授权访问他人设备或网络；
+- 公网发布目录时，请确认你分享的内容合法，并注意访问口令不要外泄；
+- 使用者需自行承担所有网络行为产生的法律责任，作者不承担任何连带责任。
+
+> For personal study, LAN file transfer and testing game connections with
+> friends only. Do not use it to host illegal content or to access networks and
+> devices without authorization. You are solely responsible for your own use.
